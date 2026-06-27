@@ -1,0 +1,188 @@
+# File:    	design2.txt
+# Author:   	Michael Neary
+# Implementor:	Christopher Adewole
+# Date:     	13 April 2018
+# Description:
+#	    Design for Battleship project (Project 2)
+
+###########################################################
+#    Name:   printBoard(attacks)
+#    Desc:   prints board including updated tile values
+#  Inputs:   attacks; an updatable array (2D list) of
+#  	     tile values
+# Outputs:   none; this is a print function
+
+###########################################################
+#    Name:   createArray()
+#    Desc:   creates a 2D array mapping the board that can
+#            be assigned to any list variable
+#  Inputs:   none; simply creates an assignable 2D list
+# Outputs:   mapItem; an assignable 2D array (list)
+#            mapping the board
+
+###########################################################
+#    Name:   hitLocations(hitList, shipList)
+#    Desc:   defines locations of ships and assigns
+#    	     letters to them
+#  Inputs:   hitList; a 2D list mapping ship coordinates
+#  	     (Xs) on the board
+#	     shipList; separate 2D list assigning specific
+#	     letters to these Xs 
+# Outputs:   none; updates shallow copies of inputs
+
+###########################################################
+#    Name:   validInput(message)
+#    Desc:   ensures that integer input is positive and
+#    	     less than 10 (board dimensions)
+#  Inputs:   message; an integer denoting either the
+#  	     intended row or column values
+# Outputs:   message; validated input
+
+###########################################################
+#    Name:   hitCheck(row, col, hitList, attacks, cleanHits)
+#    Desc:   updates value of attacks[row][col] to "X" if
+#    	     row and col match respective hit coordinates
+#	     in hitList
+#  Inputs:   row; an integer denoting the row number
+#  	     col; an integer denoting the column number
+#	     hitList; a 2D list mapping ship coordinates
+#            (Xs) on the board
+#	     attacks; an updatable array (2D list) of
+#            tile values
+#	     cleanHits; stores tiles corresponding to
+#	     successful attacks in a 2D map (list)
+#	     of the board
+# Outputs:   none; updates shallow copies of inputs
+
+###########################################################
+#    Name:   validHit(used, row, col)
+#    Desc:   rejects attempts to repeat already-used
+#    	     coordinates
+#  Inputs:   used; a 2D list that stores player-attempted
+#  	     coordinates
+#	     row; an integer denoting the row number
+#            col; an integer denoting the column number
+# Outputs:   coordinates; a 2-item list of unused,
+# 	     validated coordinates
+
+###########################################################
+#    Name:   sinkCheck(hitList, attacks, alreadySunk)
+#    Desc:   checks for completely sunken ships
+#  Inputs:   hitList; a 2D list mapping ship coordinates
+#            (Xs) on the board
+#            attacks; an updatable array (2D list) of
+#            tile values
+#	     alreadySunk; a list of booleans denoting the
+#	     status of each ship
+# Outputs:   none; updates and/or checks shallow copies
+# 	     of inputs
+
+###########################################################
+#    Name:   printSunk(alreadySunk)
+#    Desc:   checks for sunken ships, prints ship type
+#    	     sunk when found, and updates respective
+#	     boolean in alreadySunk to prevent further
+#	     checks
+#  Inputs:   alreadySunk; a list of booleans denoting the
+#            status of each ship
+# Outputs:   none; print function
+
+###########################################################
+#    Name:   results(attacks, hitList, shipList, cleanHits)
+#    Desc:   remaps attacks to include ships that were
+#    	     missed, denoted  by letters from shipList,
+#	     by comparing successful hits from cleanHits
+#	     to ship locations from hitList
+#  Inputs:   hitList; a 2D list mapping ship coordinates
+#            (Xs) on the board
+#            attacks; an updatable array (2D list) of
+#            tile values
+#            shipList; separate 2D list assigning specific
+#            letters to these Xs
+#            cleanHits; stores tiles corresponding to
+#            successful attacks in a 2D map (list)
+#            of the board
+# Outputs:   attacks; board map updated to include missed
+# 	     ships
+
+###########################################################
+#    Name:  playAgain()
+#    Desc:  restarts function if user wants to play again
+#  Inputs:  none
+# Outputs:  none
+
+def main():
+
+    define used as a list including a set of dummy
+    coordinates
+
+    torpedoes = 40
+
+    define attacks, hitList, shipList, and cleanHits using
+    createArray()
+
+    define alreadySunk as a list containing 5 elements,
+    all False
+
+    hitLocations(hitList, shipList)
+    --> this will define ship locations in hitList
+
+    printBoard(attacks)
+    --> this will print an empty board
+
+    set up while loop with conditions: torpedoes > 0
+    and not all ships are sunk
+
+    	print torpedoes remaining
+
+	obtain row value from user input
+	validate
+
+	obtain column value from user input
+	validate
+
+	hitCheck(row, col, hitList, attacks, cleanHits)
+	--> this will remap attacks with an X or an O
+	    depending on the success of the attack
+
+        sinkCheck(hitList, attacks, alreadySunk)
+	--> this will check to see if a ship was sunk
+
+        printSunk(alreadySunk)
+	--> this will print which ship was sunk
+	    if one was sunk
+
+	torpedoes -= 1
+
+	printBoard(attacks)
+	--> see description above
+
+    exit while loop when conditions return false
+
+    if torpedoes == 0:
+       It's game over.
+
+       remap attacks using
+       results(attacks, hitList, shipList, cleanHits)
+       --> this will remap attacks to include missed
+       	   ships
+
+       print("Game over")
+
+       print("Here are the coordinates you missed:")
+
+       printBoard(attacks)
+       --> see description above
+
+    else:
+	Looks like you won!
+
+	printBoard(attacks)
+	--> see description above
+
+	print("You win!")
+
+    playAgain()
+    --> asks user if they want to play again :)
+
+main()

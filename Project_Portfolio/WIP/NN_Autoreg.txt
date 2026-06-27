@@ -1,0 +1,23 @@
+class NN_Autoreg(self):
+
+	def __init__(self, opt_fts, sent_sig_dim):
+		super(NN_Autoreg, self).__init__()
+
+		for i in range(sent_sig_dim//2):
+			self.layer[i] = nn.Linear(opt_fts, sent_sig_dim/(2*i)
+
+		self.layer[end] = nn.Linear(sent_sig_dim/(sent_sig_dim//2), 1)
+
+		self.relu = nn.ReLU()
+
+	def forward(self, x):
+
+		for i in range(len(self.layer)):
+			hidden = self.layer[i]
+			x = hidden(x)
+			x = self.relu(x)
+
+		return x
+
+
+# opt_fts and sent_sig_dim can be determined through data exploration (i.e. sensitivity analysis and statistical tests)
